@@ -11,6 +11,7 @@ const attemptLogin = async (req, res, next) => {
         'Origin': config.API_IR_TRACKER,
         'Content-Type': 'application/json',
         'Authorization': req.headers['authorization'],
+        'Access-Control-Allow-Origin': '*',
       },
     });
 
@@ -43,7 +44,7 @@ const attemptLogin = async (req, res, next) => {
     //console.log('Cookies:', cookies);
 
     // Étape 2 : Connexion avec le token CSRF
-    // console.log('Envoi de la requête de connexion...');
+     //console.log('Envoi de la requête de connexion...');
     const formData = new FormData();
     formData.append('user', config.DSPACE_USERNAME);
     formData.append('password', config.DSPACE_PASSWORD);
@@ -57,6 +58,7 @@ const attemptLogin = async (req, res, next) => {
           'Origin': config.API_IR_TRACKER,
           'X-XSRF-Token': csrfToken,
           'Cookie': cookies,
+          'Access-Control-Allow-Origin': '*',
         },
         withCredentials: true,
       }
