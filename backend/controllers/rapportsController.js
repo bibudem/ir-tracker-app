@@ -111,7 +111,8 @@ const getWorkspaceThesesRapport = async (req, res) => {
     }));
 
     if (collectionFilter?.trim()) {
-      allItems = allItems.filter(item => item.collectionId === collectionFilter);
+      const collectionIds = collectionFilter.split(',').map(s => s.trim()).filter(Boolean);
+      allItems = allItems.filter(item => collectionIds.includes(item.collectionId));
     }
 
     let detailedItems = await fetchItemDetails(allItems, req);
